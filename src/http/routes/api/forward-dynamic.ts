@@ -2,6 +2,7 @@ import { Elysia } from 'elysia'
 
 import { env } from '@/env'
 import { AppError } from '@/http/plugins/error-handler'
+import { logger } from '@/lib/logger'
 
 export const forwardDynamicRoute = new Elysia().all(
   '/*',
@@ -27,7 +28,7 @@ export const forwardDynamicRoute = new Elysia().all(
         headers: response.headers,
       })
     } catch (error) {
-      console.error('[Proxy Error]:', error)
+      logger.error({ error }, 'Proxy error')
       throw new AppError('Failed to route request to upstream server', 502)
     }
   },

@@ -15,8 +15,12 @@ export class AppError extends Error {
 export const errorHandlerPlugin = new Elysia({
   name: 'plugin.error-handler',
 }).onError(({ code, error, set }) => {
-  if (error instanceof AppError) {
-    set.status = error.statusCode
+  if (
+    error instanceof AppError ||
+    (error instanceof Error && error.name === 'AppError')
+  ) {
+    const statusCode = (error as AppError).statusCode || 400
+    set.status = statusCode
     return {
       success: false,
       code: 'APP_ERROR',

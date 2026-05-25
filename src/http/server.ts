@@ -11,7 +11,7 @@ import { apiRoutes } from './routes/api'
 import { internalRoutes } from './routes/internal'
 import { publicRoutes } from './routes/public'
 
-const app = new Elysia()
+export const app = new Elysia()
   .use(loggerPlugin)
   .use(corsPlugin)
   .use(openapiPlugin)
@@ -19,10 +19,11 @@ const app = new Elysia()
   .use(internalRoutes)
   .use(apiRoutes)
   .use(publicRoutes)
-  .listen({
-    hostname: '0.0.0.0',
-    port: env.PORT,
-  })
+
+app.listen({
+  hostname: '0.0.0.0',
+  port: env.PORT,
+})
 
 logger.info(
   `🦊 Elysia is running at ${app.server?.hostname}:${app.server?.port}`
