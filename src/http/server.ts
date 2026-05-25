@@ -2,7 +2,9 @@ import { Elysia } from 'elysia'
 
 import { env } from '@/env'
 
-const app = new Elysia().listen({
+import { corsPlugin } from './plugins/cors'
+
+const app = new Elysia().use(corsPlugin).listen({
   hostname: 'localhost',
   port: env.PORT,
 })
