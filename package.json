@@ -1,0 +1,36 @@
+{
+  "name": "nano-gateway",
+  "version": "1.0.0",
+  "description": "High-performance edge API gateway built with Bun and ElysiaJS.",
+  "author": "Guilherme Batista <guilhermebatista.dev@gmail.com>",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "bun --watch src/http/server.ts",
+    "build": "bun build --compile --minify-whitespace --minify-syntax --target bun --outfile server src/http/server.ts",
+    "start": "./server",
+    "lint": "biome lint src/",
+    "check": "biome check --write src/",
+    "format": "biome format --write src/",
+    "pretest": "bun --env-file .env.test --bun drizzle-kit migrate",
+    "test": "bun test --env-file .env.test"
+  },
+  "keywords": [
+    "bun",
+    "elysia",
+    "gateway",
+    "edge",
+    "api",
+    "proxy",
+    "rate-limit"
+  ],
+  "dependencies": {
+    "@elysiajs/cors": "^1.4.2",
+    "elysia": "^1.4.28",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.4.15",
+    "@types/bun": "latest"
+  }
+}
