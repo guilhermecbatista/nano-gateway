@@ -18,30 +18,14 @@ export const forwardDynamicRoute = new Elysia().all(
       const response = await fetch(targetUrl, {
         method: request.method,
         headers,
-        body: ['GET', 'HEAD'].includes(request.method)
-          ? undefined
-          : await request.blob(),
+        body: request.body,
+        duplex: 'half',
       })
 
-      const responseBody = await response.text()
-      let parsedBody = responseBody
-
-      try {
-        parsedBody = JSON.parse(responseBody)
-      } catch {}
-
-      return new Response(
-        typeof parsedBody === 'string'
-          ? parsedBody
-          : JSON.stringify(parsedBody),
-        {
-          status: response.status,
-          headers: {
-            'Content-Type':
-              response.headers.get('content-type') || 'application/json',
-          },
-        }
-      )
+      return new Response(response.body, {
+        status: response.status,
+        headers: response.headers,
+      })
     } catch (error) {
       console.error('[Proxy Error]:', error)
       throw new AppError('Failed to route request to upstream server', 502)

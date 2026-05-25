@@ -12,7 +12,6 @@
     "lint": "biome lint src/",
     "check": "biome check --write src/",
     "format": "biome format --write src/",
-    "pretest": "bun --env-file .env.test --bun drizzle-kit migrate",
     "test": "bun test --env-file .env.test"
   },
   "keywords": [

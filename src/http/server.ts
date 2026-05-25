@@ -17,7 +17,7 @@ const app = new Elysia()
   .use(apiRoutes)
   .use(publicRoutes)
   .listen({
-    hostname: 'localhost',
+    hostname: '0.0.0.0',
     port: env.PORT,
   })
 
