@@ -11,6 +11,10 @@ const envSchema = z.object({
     .string()
     .min(1)
     .transform(origins => origins.split(',').map(origin => origin.trim())),
+
+  GATEWAY_TOKEN: z.string().min(16),
+
+  UPSTREAM_URL: z.url(),
 })
 
 export const env = envSchema.parse(process.env)
