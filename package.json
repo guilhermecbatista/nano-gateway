@@ -2,6 +2,7 @@
   "name": "nano-gateway",
   "version": "1.0.0",
   "description": "High-performance edge API gateway built with Bun and ElysiaJS.",
+  "homepage": "https://registry.scalar.com/@guilhermecbatista/apis/nano-gateway@1.0.0",
   "author": "Guilherme Batista <guilhermebatista.dev@gmail.com>",
   "license": "MIT",
   "type": "module",

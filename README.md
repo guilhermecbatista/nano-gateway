@@ -78,8 +78,10 @@
 
 ## 📖 API Documentation
 
-Once the server is running, you can access the interactive Swagger documentation at:
-- `http://localhost:3333/swagger`
+You can view the interactive API documentation in the following ways:
+
+- **Online (Scalar)**: [View Documentation](https://registry.scalar.com/@guilhermecbatista/apis/nano-gateway@1.0.0)
+- **Local (OpenAPI)**: Once the server is running, access it at `http://localhost:3333/openapi`
 
 ## 🛡️ Internal Routes
 
