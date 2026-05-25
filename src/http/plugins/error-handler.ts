@@ -1,5 +1,7 @@
 import { Elysia } from 'elysia'
 
+import { logger } from '@/lib/logger'
+
 export class AppError extends Error {
   public statusCode: number
 
@@ -52,7 +54,7 @@ export const errorHandlerPlugin = new Elysia({
       const errorMessage =
         error instanceof Error ? error.message : String(error)
 
-      console.error(`[Unhandled Error] ${errorName}: ${errorMessage}`)
+      logger.error({ errorName, errorMessage }, 'Unhandled error')
 
       return {
         success: false,

@@ -12,6 +12,10 @@ const envSchema = z.object({
     .min(1)
     .transform(origins => origins.split(',').map(origin => origin.trim())),
 
+  LOG_LEVEL: z
+    .enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent'])
+    .default('info'),
+
   GATEWAY_TOKEN: z.string().min(16),
 
   UPSTREAM_URL: z.url(),
